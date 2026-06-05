@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StarApp</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="auth" class="auth-shell">
+    <section class="auth-card">
+      <div class="brand-mark">★</div>
+      <h1 data-i18n="welcomeTitle">Welcome to StarApp</h1>
+      <p data-i18n="welcomeCopy">Private bilingual messaging with browser-side encryption.</p>
+      <label>
+        <span data-i18n="displayName">Display name</span>
+        <input id="name" value="Mohamed" autocomplete="name">
+      </label>
+      <label>
+        <span data-i18n="phoneNumber">Phone number</span>
+        <input id="phone" value="+201000000000" autocomplete="tel">
+      </label>
+      <div class="otp-row">
+        <button id="requestOtp" data-i18n="sendOtp">Send OTP</button>
+        <input id="otp" placeholder="123456" inputmode="numeric">
+      </div>
+      <button id="login" class="primary" data-i18n="startMessaging">Start messaging</button>
+      <small data-i18n="otpHint">Development OTP is 123456.</small>
+    </section>
+  </div>
+
+  <main id="app" class="app-shell is-hidden">
+    <aside class="sidebar">
+      <header class="topbar">
+        <div class="profile-chip"><span id="meAvatar">SU</span></div>
+        <div>
+          <strong id="meName">Star User</strong>
+          <p data-i18n="encryptedReady">E2EE ready</p>
+        </div>
+        <button id="languageToggle" title="Language">ع / En</button>
+      </header>
+
+      <nav class="tabs" aria-label="StarApp sections">
+        <button class="active" data-tab="chats" data-i18n="chats">Chats</button>
+        <button data-tab="status" data-i18n="status">Status</button>
+        <button data-tab="calls" data-i18n="calls">Calls</button>
+        <button data-tab="communities" data-i18n="communities">Communities</button>
+        <button data-tab="settings" data-i18n="settings">Settings</button>
+      </nav>
+
+      <div class="search-box">
+        <input id="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search or start a new chat">
+      </div>
+
+      <section id="panel-chats" class="panel active">
+        <div class="panel-actions">
+          <button id="newChat" data-i18n="newChat">New chat</button>
+          <button id="archive" data-i18n="archived">Archived</button>
+        </div>
+        <div id="chatList" class="list"></div>
+      </section>
+
+      <section id="panel-status" class="panel">
+        <button id="addStatus" class="wide" data-i18n="addStatus">Add status</button>
+        <div id="statusList" class="list"></div>
+      </section>
+
+      <section id="panel-calls" class="panel">
+        <div class="panel-actions">
+          <button id="voiceCall" data-i18n="voiceCall">Voice call</button>
+          <button id="videoCall" data-i18n="videoCall">Video call</button>
+        </div>
+        <div id="callList" class="list empty" data-i18n="noCalls">No calls yet</div>
+      </section>
+
+      <section id="panel-communities" class="panel">
+        <div class="community-card">
+          <h3 data-i18n="communitiesTitle">Bring related groups together</h3>
+          <p data-i18n="communitiesCopy">Create spaces for teams, family, customers, and announcements.</p>
+          <button data-i18n="createCommunity">Create community</button>
+        </div>
+      </section>
+
+      <section id="panel-settings" class="panel settings-panel">
+        <h3 data-i18n="settings">Settings</h3>
+        <label><input type="checkbox" checked> <span data-i18n="readReceipts">Read receipts</span></label>
+        <label><input type="checkbox" checked> <span data-i18n="disappearing">Disappearing messages</span></label>
+        <label><input type="checkbox" checked> <span data-i18n="notifications">Notifications</span></label>
+        <label><input type="checkbox" checked> <span data-i18n="e2ee">End-to-end encryption</span></label>
+      </section>
+    </aside>
+
+    <section class="conversation">
+      <header class="conversation-header">
+        <div class="avatar" id="chatAvatar">SS</div>
+        <div>
+          <h2 id="chatTitle">Star Support</h2>
+          <p id="chatSubtitle" data-i18n="tapForInfo">tap for contact info</p>
+        </div>
+        <div class="conversation-actions">
+          <button id="headerVoice">☎</button>
+          <button id="headerVideo">▣</button>
+          <button id="headerMenu">⋮</button>
+        </div>
+      </header>
+
+      <div class="encryption-banner">
+        <span>🔒</span>
+        <span data-i18n="encryptionBanner">Messages are encrypted in your browser before being sent.</span>
+      </div>
+
+      <div id="messages" class="messages"></div>
+      <div id="typing" class="typing"></div>
+
+      <footer class="composer">
+        <button id="emoji">☺</button>
+        <label class="attach">＋<input id="fileInput" type="file" hidden></label>
+        <input id="messageInput" data-i18n-placeholder="messagePlaceholder" placeholder="Message" autocomplete="off">
+        <button id="recordVoice">🎙</button>
+        <button id="sendMessage" class="send">➤</button>
+      </footer>
+    </section>
+
+    <aside class="info-panel">
+      <div class="hero-card">
+        <div class="brand-mark small">★</div>
+        <h3 data-i18n="privacyTitle">Private by design</h3>
+        <p data-i18n="privacyCopy">StarApp stores only encrypted message payloads for this prototype.</p>
+      </div>
+      <h4 data-i18n="features">Features</h4>
+      <ul>
+        <li data-i18n="featureGroups">Groups and communities</li>
+        <li data-i18n="featureMedia">Media, files, and voice notes</li>
+        <li data-i18n="featureCalls">Voice and video call flows</li>
+        <li data-i18n="featureBilingual">Arabic and English interface</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
